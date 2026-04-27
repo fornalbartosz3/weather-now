@@ -122,6 +122,11 @@
   --weather-cloud: #94A3B8;
   --weather-rain: #3B82F6;
   --weather-snow: #E2E8F0;
+  --weather-default-gradient: linear-gradient(135deg, #e8f4fd 0%, #c4dff0 100%);
+}
+
+.dark {
+  --weather-default-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 }
 
 @layer base {
@@ -129,7 +134,85 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: transparent;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.dark .glass-nav {
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Weather particle animations */
+@keyframes rain-fall {
+  from { transform: translateY(-20px); }
+  to   { transform: translateY(110vh); }
+}
+
+@keyframes snow-fall {
+  0%   { transform: translateY(-20px) translateX(0px); }
+  25%  { transform: translateY(25vh)  translateX(12px); }
+  50%  { transform: translateY(55vh)  translateX(-8px); }
+  75%  { transform: translateY(80vh)  translateX(10px); }
+  100% { transform: translateY(110vh) translateX(0px); }
+}
+
+@keyframes lightning-flash {
+  0%, 91%, 93%, 100% { opacity: 0; }
+  92% { opacity: 1; }
+}
+
+@keyframes fog-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-220px); }
+  to   { transform: translateX(calc(100vw + 220px)); }
+}
+
+@keyframes sun-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%       { opacity: 0.75; transform: scale(1.06); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rain-drop,
+  .snowflake,
+  .lightning-bolt,
+  .fog-layer,
+  .cloud,
+  .sun-glow,
+  .star {
+    animation: none !important;
   }
 }

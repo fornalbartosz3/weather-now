@@ -1,29 +1,60 @@
 "use client";
 
-import Link from "next/link";
-import { useTheme } from "next-themes";
-import { Sun, Moon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 export function Navbar() {
-  const { theme, setTheme } = useTheme();
+  const [time, setTime] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const tick = () =>
+      setTime(
+        new Date().toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" })
+      );
+    tick();
+    const id = setInterval(tick, 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-        <Link href="/" className="text-lg font-bold tracking-tight">
-          WeatherNow
-        </Link>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Przełącz motyw"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        >
-          <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        </Button>
+    <motion.header
+      className="fixed top-0 left-0 right-0 z-50"
+      style={{
+        background: "rgba(255, 255, 255, 0.3)",
+        backdropFilter: "blur(16px)",
+        WebkitBackdropFilter: "blur(16px)",
+        borderBottom: "1px solid rgba(255, 255, 255, 0.2)",
+      }}
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+    >
+      <div
+        className="mx-auto flex h-14 max-w-5xl items-center justify-between"
+        style={{ padding: "0 24px" }}
+      >
+        <div className="flex items-center gap-2">
+          <div
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: "50%",
+              background: "#f0c040",
+              boxShadow: "0 0 8px 3px rgba(240,192,64,0.5)",
+              flexShrink: 0,
+            }}
+          />
+          <span className="text-gray-800 font-medium text-sm tracking-wide">
+            WeatherNow
+          </span>
+        </div>
+
+        {mounted && time && (
+          <span className="text-gray-500 text-xs tabular-nums">{time}</span>
+        )}
       </div>
-    </header>
+    </motion.header>
   );
 }

@@ -1,15 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
+import { WeatherIcon } from "@/components/WeatherIcon";
 import type { ForecastDay } from "@/lib/domain/weather.types";
 
-interface Props {
-  day: ForecastDay;
-}
-
-function formatDate(iso: string) {
+function formatDay(iso: string) {
   return new Date(iso).toLocaleDateString("pl-PL", {
     weekday: "short",
     day: "numeric",
@@ -17,24 +12,24 @@ function formatDate(iso: string) {
   });
 }
 
-export function ForecastCard({ day }: Props) {
+export function ForecastCard({ day }: { day: ForecastDay }) {
   return (
-    <motion.div whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 300 }}>
-      <Card className="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm text-center">
-        <CardContent className="p-3 flex flex-col items-center gap-1">
-          <p className="text-xs text-muted-foreground capitalize">{formatDate(day.date)}</p>
-          <Image
-            src={`https://openweathermap.org/img/wn/${day.icon}@2x.png`}
-            alt={day.description}
-            width={48}
-            height={48}
-          />
-          <p className="text-xs capitalize text-muted-foreground">{day.description}</p>
-          <p className="text-sm font-medium">
-            {Math.round(day.tempMax)}° / {Math.round(day.tempMin)}°
-          </p>
-        </CardContent>
-      </Card>
+    <motion.div
+      whileHover={{ scale: 1.05, y: -3 }}
+      whileTap={{ scale: 0.97 }}
+      className="rounded-2xl p-3 text-center"
+      style={{
+        background: "rgba(255, 255, 255, 0.65)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        border: "1px solid rgba(255, 255, 255, 0.4)",
+        boxShadow: "0 2px 12px rgba(0, 0, 0, 0.06)",
+      }}
+    >
+      <p className="text-xs font-medium text-gray-500 mb-1">{formatDay(day.date)}</p>
+      <WeatherIcon iconCode={day.icon} size={32} />
+      <p className="text-lg font-semibold text-gray-800 mt-1">{Math.round(day.tempMax)}°</p>
+      <p className="text-xs text-gray-400">{Math.round(day.tempMin)}°</p>
     </motion.div>
   );
 }

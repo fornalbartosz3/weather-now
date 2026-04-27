@@ -4,7 +4,6 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { QueryProvider } from "@/components/QueryProvider";
 import { SkipLink } from "@/components/SkipLink";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "WeatherNow",
@@ -18,15 +17,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pl" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased">
+      <body className="text-foreground antialiased">
         <ThemeProvider>
           <QueryProvider>
             <SkipLink />
             <Navbar />
-            <main id="main-content" className="flex-1">
+            <main id="main-content">
               {children}
             </main>
-            <Footer />
           </QueryProvider>
         </ThemeProvider>
       </body>

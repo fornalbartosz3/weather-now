@@ -24,5 +24,6 @@ test("renderuje temperaturę i miasto", () => {
 test("renderuje szczegóły pogody", () => {
   render(<CurrentWeather weather={weather} />);
   expect(screen.getByText("65%")).toBeInTheDocument();
-  expect(screen.getByText("3.5 m/s")).toBeInTheDocument();
+  // windSpeed 3.5 m/s → 3.5 * 3.6 = 12.6 → rounded = 13 km/h
+  expect(screen.getByText("13 km/h")).toBeInTheDocument();
 });

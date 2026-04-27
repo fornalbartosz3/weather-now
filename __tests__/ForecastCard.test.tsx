@@ -16,13 +16,8 @@ test("renderuje min/max temp", () => {
   expect(screen.getByText(/12°/)).toBeInTheDocument();
 });
 
-test("renderuje opis", () => {
-  render(<ForecastCard day={day} />);
-  expect(screen.getByText("słonecznie")).toBeInTheDocument();
-});
-
 test("renderuje ikonę pogodową", () => {
   render(<ForecastCard day={day} />);
-  const img = screen.getByAltText("słonecznie");
-  expect(img).toBeInTheDocument();
+  const icon = screen.getByRole("img", { name: "Słonecznie" });
+  expect(icon).toBeInTheDocument();
 });
